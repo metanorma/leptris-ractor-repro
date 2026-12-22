@@ -4,7 +4,7 @@ require "tmpdir"
 require "uri"
 require "nokogiri"
 require_relative "../../metanorma"
-require_relative "../../metanorma-standoc"
+require_relative "../../metanorma/standoc"
 require_relative "../core/isodoc"
 
 module Metanorma
