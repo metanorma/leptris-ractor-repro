@@ -220,6 +220,15 @@ module Metanorma
             defined?(::Metanorma::Standoc)
           seal_namespace_constants!(::UUIDTools, tolerant: true) if
             defined?(::UUIDTools)
+          seal_namespace_constants!(::Liquid, tolerant: true) if
+            defined?(::Liquid)
+          seal_namespace_constants!(::Metanorma::Compile, tolerant: true)
+          seal_namespace_constants!(::Metanorma::Input, tolerant: true) if
+            defined?(::Metanorma::Input)
+          seal_namespace_constants!(::Metanorma::Processor, tolerant: true) if
+            defined?(::Metanorma::Processor)
+          seal_namespace_constants!(::Relaton::Render, tolerant: true) if
+            defined?(::Relaton::Render)
           seal_namespace_constants!(::Metanorma::Generic) if
             defined?(::Metanorma::Generic)
           seal_namespace_constants!(::IsoDoc, tolerant: true) if
