@@ -72,9 +72,11 @@ module Metanorma
               "follows the flavor pack bytes.", :warning,
             )
           end
-          return converter.configure(lang: lang, script: script, locale: locale,
-                                     i18nyaml: i18nyaml, localdir: localdir,
-                                     fonts: fonts)
+          converter.configure(lang: lang, script: script, locale: locale,
+                              i18nyaml: i18nyaml, localdir: localdir,
+                              fonts: fonts)
+          converter.info(xml, nil) if xml
+          return converter
         end
 
         opts = { i18nyaml: i18nyaml, language: lang, script: script,

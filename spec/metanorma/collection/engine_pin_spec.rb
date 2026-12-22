@@ -3,11 +3,12 @@
 require "spec_helper"
 require "metanorma/core/document_html_converter"
 
-# Metanorma::Collection renders through the legacy IsoDoc surface (#info,
-# #docid_prefix, #populate_template), which the document HTML engine does
-# not implement. The flavor default is :document, so each collection entry
-# point must pin html_engine: :isodoc itself (metanorma/bipm-si-brochure#327).
-RSpec.describe "Metanorma::Collection engine pin" do # rubocop:disable RSpec/DescribeClass
+# Metanorma::Collection reads its helper surface (docid_prefix, info,
+# meta, parse, populate_template, xref_init, ...) off the converter; the
+# document HTML engine implements it (metanorma/metanorma#1763), so the
+# collection entry points resolve the flavor default engine and pin
+# nothing.
+RSpec.describe "Metanorma::Collection document HTML engine" do # rubocop:disable RSpec/DescribeClass
   let(:flavor) { :standoc }
 
   def manifest_isodoc(flavor)
@@ -22,7 +23,7 @@ RSpec.describe "Metanorma::Collection engine pin" do # rubocop:disable RSpec/Des
     manifest.instance_variable_get(:@isodoc)
   end
 
-  it "has a flavor default of the document engine (the pin is not a no-op)" do
+  it "has a flavor default of the document engine" do
     expect(Metanorma::Core::Flavors.table
       .engine_for(flavor, kind: :html_engine)).to eq(:document)
   end
@@ -32,8 +33,7 @@ RSpec.describe "Metanorma::Collection engine pin" do # rubocop:disable RSpec/Des
       Metanorma::Collection::Util.load_isodoc(flavor, presxml: false)
     end
 
-    it { is_expected.to be_a(IsoDoc::HtmlConvert) }
-    it { is_expected.not_to be_a(Metanorma::Core::DocumentHtmlConverter) }
+    it { is_expected.to be_a(Metanorma::Core::DocumentHtmlConverter) }
   end
 
   describe "Util.isodoc_create" do
@@ -42,21 +42,43 @@ RSpec.describe "Metanorma::Collection engine pin" do # rubocop:disable RSpec/Des
         .isodoc_create(flavor, "en", "Latn", nil, presxml: false)
     end
 
-    it "asks Isodoc.create for the isodoc engine" do
+    it "asks Isodoc.create without an engine override" do
       allow(Metanorma::Core::Isodoc).to receive(:create).and_return(:conv)
       Metanorma::Collection::Util.isodoc_create(flavor, "en", "Latn", nil,
                                                 presxml: false)
       expect(Metanorma::Core::Isodoc).to have_received(:create)
-        .with(flavor, hash_including(html_engine: :isodoc))
+        .with(flavor, hash_excluding(:html_engine))
     end
 
-    it { is_expected.to be_a(IsoDoc::HtmlConvert) }
-    it { is_expected.not_to be_a(Metanorma::Core::DocumentHtmlConverter) }
+    it { is_expected.to be_a(Metanorma::Core::DocumentHtmlConverter) }
   end
 
   describe "Manifest#load_isodoc" do
-    it "resolves to the IsoDoc converter" do
-      expect(manifest_isodoc(flavor)).to be_a(IsoDoc::HtmlConvert)
+    it "resolves to the document HTML converter" do
+      expect(manifest_isodoc(flavor))
+        .to be_a(Metanorma::Core::DocumentHtmlConverter)
+    end
+  end
+
+  describe "the collection surface on the document engine" do
+    subject(:conv) do
+      Metanorma::Collection::Util
+        .isodoc_create(flavor, "en", "Latn", nil, presxml: false)
+    end
+
+    it "exposes the docid, metadata and rendering helpers" do
+      aggregate_failures do
+        expect(conv).to respond_to(:docid_prefix, :info, :meta, :parse,
+                                   :populate_template, :xref_init, :i18n,
+                                   :ns, :to_xml)
+        expect(conv.meta).to be_a(IsoDoc::Metadata)
+        expect(conv.i18n).to be_a(IsoDoc::I18n)
+      end
+    end
+
+    it "prefixes and nbsp-joins a document identifier" do
+      expect(conv.docid_prefix(nil, "ISO 123:2001".dup))
+        .to eq("ISO\u00a0123:2001")
     end
   end
 end
