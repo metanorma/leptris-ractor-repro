@@ -203,11 +203,14 @@ RSpec.describe "flavor engine dispatch" do
     end
 
     it "initializes modern options without invoking legacy xref methods" do
-      converter = factory.create(:demo, lang: "en", script: "Latn",
-                                       localdir: "/some/path", presxml: false)
+      converter = factory.resolve_converter(:demo, presxml: false)
+      expect(converter).not_to receive(:xref_init)
+      expect(converter).not_to receive(:metadata_init)
+      expect(factory.init(converter, lang: "en", script: "Latn",
+                                     localdir: "/some/path"))
+        .to equal(converter)
       expect(converter.options).to include(lang: "en", script: "Latn",
                                           localdir: "/some/path")
-      expect(converter).not_to respond_to(:xref_init)
     end
 
     it "returns rendered HTML in debug mode without writing an output" do

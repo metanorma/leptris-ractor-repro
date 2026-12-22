@@ -4,7 +4,7 @@ require "htmlentities"
 require "json"
 require "pathname"
 require "uuidtools"
-require_relative "../../metanorma-core"
+require_relative "../../metanorma/core"
 require_relative "date_utils"
 
 module Metanorma
@@ -155,7 +155,7 @@ module Metanorma
       # in cleanup, header conversion in dochistory).
       def adoc2xml(text, flavour, flush_caches: false, localdir: nil)
         ret = super
-        ret.is_a?(Nokogiri::XML::Node) ? separate_numbering_footnotes(ret) : ret
+        ret.is_a?(Nokogiri::XML::Node) || ret.is_a?(Moxml::Node) ? separate_numbering_footnotes(ret) : ret
       end
 
       # separate numbering of externally sourced footnotes

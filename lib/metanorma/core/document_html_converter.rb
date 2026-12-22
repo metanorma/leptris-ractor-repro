@@ -7,17 +7,19 @@ module Metanorma
     # Bridge the established converter #convert signature to the document
     # model's HTML renderer. It deliberately does not impersonate IsoDoc's
     # metadata/xref initialization: the presentation model already owns labels.
+    #
+    # The collection rendering surface (metanorma/metanorma#1763):
+    # Metanorma::Collection reads i18n, metadata, docid, xref and
+    # Liquid-population helpers off the converter (docid_prefix, info,
+    # meta, parse, populate_template, ns, to_xml, xref_init, i18n, ...).
+    # Those are the shared IsoDoc::Convert helpers, not HTML generation;
+    # an internal IsoDoc presentation converter, initialised the way
+    # Metanorma::Core::Isodoc.init initialises a converter, supplies them.
+    # The document HTML engine itself only renders.
     class DocumentHtmlConverter
       # Options a renderer resolver proc may receive. Everything else
       # (lang, script, localdir...) goes to the renderer's own call only.
       RESOLVER_OPTIONS = %i[theme].freeze
-
-      # Methods the legacy IsoDoc converter offers and collection rendering
-      # relies on; the document engine does not implement them.
-      LEGACY_COLLECTION_METHODS = %i[
-        populate_template docid_prefix info meta xrefs xref_init
-        metadata_init i18n_init init_i18n
-      ].freeze
 
       attr_reader :flavor, :options
 
@@ -28,6 +30,7 @@ module Metanorma
 
       def configure(**options)
         @options.merge!(options.reject { |_key, value| value.nil? })
+        @isodoc_helper = nil
         self
       end
 
@@ -55,23 +58,89 @@ module Metanorma
         html
       end
 
-      # Not advertised via respond_to?: the document converter does not
-      # implement these; calling one explains why.
-      def method_missing(name, *args, &block)
-        return super unless LEGACY_COLLECTION_METHODS.include?(name)
+      # --- the collection rendering surface (metanorma/metanorma#1763) ---
 
-        raise NotImplementedError,
-              "#{self.class.name}##{name} is not available with the " \
-              "document HTML engine (flavor #{flavor.inspect}); " \
-              "collection rendering needs the legacy IsoDoc converter " \
-              "(html_engine: :isodoc)"
+      def docid_prefix(prefix, docid)
+        isodoc_helper.docid_prefix(prefix, docid)
       end
 
-      def respond_to_missing?(name, include_private = false)
-        super
+      def ns(xpath)
+        isodoc_helper.ns(xpath)
+      end
+
+      def to_xml(node)
+        isodoc_helper.to_xml(node)
+      end
+
+      def info(isoxml, out)
+        isodoc_helper.info(isoxml, out)
+      end
+
+      def meta
+        isodoc_helper.meta
+      end
+
+      def parse(node, out)
+        isodoc_helper.parse(node, out)
+      end
+
+      def populate_template(docxml, format = nil)
+        isodoc_helper.populate_template(docxml, format)
+      end
+
+      # The collection passes itself as the xref host; the helpers live on
+      # the isodoc side, so hand it the helper instead.
+      def xref_init(lang, script, klass, i18n, options = {})
+        host = klass.equal?(self) ? isodoc_helper : klass
+        isodoc_helper.xref_init(lang, script, host, i18n, options)
+      end
+
+      def xrefs
+        isodoc_helper.xrefs
+      end
+
+      def i18n
+        isodoc_helper.i18n
+      end
+
+      def i18n_init(lang, script, locale, i18nyaml = nil)
+        isodoc_helper.i18n_init(lang, script, locale, i18nyaml)
+      end
+
+      def metadata_init(lang, script, locale, i18n)
+        isodoc_helper.metadata_init(lang, script, locale, i18n)
+      end
+
+      def init_i18n(**options)
+        isodoc_helper.init_i18n(**options)
       end
 
       private
+
+      # The shared IsoDoc helpers behind the collection surface: built and
+      # initialised the way Metanorma::Core::Isodoc.init initialises a
+      # converter.
+      def isodoc_helper
+        @isodoc_helper ||= build_isodoc_helper
+      end
+
+      def build_isodoc_helper
+        require_relative "../../isodoc/presentation_xml_convert"
+        helper = IsoDoc::PresentationXMLConvert.new({})
+        lang = options[:lang] || "en"
+        script = options[:script] || "Latn"
+        locale = options[:locale]
+        i18nyaml = options[:i18nyaml]
+        helper.init_i18n(language: lang, script: script, locale: locale,
+                         i18nyaml: i18nyaml)
+        i18n = helper.i18n_init(lang, script, locale, i18nyaml)
+        helper.metadata_init(lang, script, locale, i18n)
+        helper.meta.localdir = options[:localdir] if options[:localdir]
+        helper.xref_init(lang, script, nil, i18n, {})
+        helper.xrefs.klass.meta = helper.meta
+        helper.xrefs.klass.localdir = options[:localdir] if options[:localdir]
+        helper
+      end
 
       # A taste has no renderer of its own: its base flavor's renderer
       # serves it, and a base renderer may pin its own theme without asking
