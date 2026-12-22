@@ -95,9 +95,11 @@ module Metanorma
         m[1]
       end
 
+      # A log passed in by the caller (Metanorma::Compile) is reported by
+      # the caller; a converter run on its own reports its own log.
       def clean_exit
         !@novalid && @local_log and
-          @log.write("#{@output_dir}#{@filename}.err.html")
+          @log.write_diagnostics("#{@output_dir}#{@filename}")
         @files_to_delete.each { |f| FileUtils.rm f }
       end
 
@@ -160,11 +162,7 @@ module Metanorma
       end
 
       def cleanup(result)
-        ret1 = if @sectioned_semantic
-                 moxml_context.parse(result)
-               else
-                 Nokogiri::XML(result)
-               end
+        ret1 = moxml_context.parse(result)
         @nocleanup and return ret1
         cleanup_processor = cleanup_class.new(self)
         ret1 = cleanup_processor.cleanup(ret1)
@@ -182,6 +180,10 @@ module Metanorma
 
       def in_isolated_conversion?
         !@isolated_conversion_stack.empty?
+      end
+
+      def semantic_headless?
+        @semantic_headless
       end
 
       def draft?
