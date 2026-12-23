@@ -41,11 +41,13 @@ Removing the constant (`DISABLE_LEPTRIS_FAST=1`) forces the FFI path
 
 ## Reproduction
 
+The `metanorma-probe` branch of this repo is the metanorma source tree at
+the probe state (a merge of metanorma PRs #1913 `fix/noko-moxml-1872` and
+#1887 `feat/ractor-seal` plus the Ractor compile fixes).
+
 ```sh
-git clone https://github.com/metanorma/metanorma
-cd metanorma
-git fetch origin probe/ractor-moxml
-git checkout probe/ractor-moxml
+git clone -b metanorma-probe https://github.com/metanorma/leptris-ractor-repro
+cd leptris-ractor-repro
 bundle install
 bundle exec ruby compile_scss.rb   # compile the precompiled CSS twins (release layout)
 bundle exec ruby probe.rb          # runs the compile in a Ractor
