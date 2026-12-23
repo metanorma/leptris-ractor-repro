@@ -1,0 +1,93 @@
+[probe] loaded
+[probe] sealed
+[probe] spawning
+/tmp/metanorma-ractor-e2e-moxml.rb:45: warning: Ractor API is experimental and may change in future versions of Ruby.
+[probe] spawned, receiving
+[probe] worker start
+Failed to parse bibdata for Liquid template use: can not get unshareable values from instance variables of classes/modules from non-main Ractors (@singleton__mutex__ from Relaton::Db::Registry)
+Failed to parse bibdata for Liquid template use: can not get unshareable values from instance variables of classes/modules from non-main Ractors (@singleton__mutex__ from Relaton::Db::Registry)
+Failed to parse bibdata for Liquid template use: can not get unshareable values from instance variables of classes/modules from non-main Ractors (@singleton__mutex__ from Relaton::Db::Registry)
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:65: [BUG] Segmentation fault at 0x0000000000000000
+ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [arm64-darwin23]
+
+-- Crash Report log information --------------------------------------------
+   See Crash Report log file in one of the following locations:
+     * ~/Library/Logs/DiagnosticReports
+     * /Library/Logs/DiagnosticReports
+   for more details.
+Don't forget to include the above Crash Report log file in bug reports.
+
+-- Control frame information -----------------------------------------------
+c:0027 p:---- s:0231 e:000230 l:y b:0001 CFUNC  :fast_element_xml
+c:0026 p:0196 s:0223 e:000222 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0025 p:0299 s:0209 e:000208 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0024 p:0038 s:0198 e:000196 l:n b:---- BLOCK  /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0023 p:0004 s:0193 e:000192 l:n b:---- BLOCK  /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/leptris-1.10.9.1-arm64-darwin/lib/leptris/xml/nod [FINISH]
+c:0022 p:---- s:0189 e:000188 l:y b:0001 CFUNC  :each
+c:0021 p:0148 s:0185 e:000184 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/leptris-1.10.9.1-arm64-darwin/lib/leptris/xml/nod
+c:0020 p:0145 s:0175 e:000174 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0019 p:0192 s:0162 e:000161 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0018 p:0061 s:0151 e:000149 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/lept
+c:0017 p:0160 s:0142 e:000141 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/node.rb:458
+c:0016 p:0035 s:0133 e:000132 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/utils.rb:89
+c:0015 p:0014 s:0128 e:000127 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/base.rb:48
+c:0014 p:0005 s:0122 e:000121 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/base.rb:37
+c:0013 p:0067 s:0115 e:000114 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/generic/converter.rb:63
+c:0012 p:0030 s:0109 e:000108 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/utils.rb:17
+c:0011 p:0237 s:0102 e:000101 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/asciidoctor-2.0.26/lib/asciidoctor/document.rb:95
+c:0010 p:0636 s:0093 e:000092 l:y b:0001 METHOD /Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/asciidoctor-2.0.26/lib/asciidoctor/convert.rb:120
+c:0009 p:0131 s:0064 e:000063 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/input/asciidoc.rb:55
+c:0008 p:0030 s:0054 e:000053 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/processor/processor.rb:108
+c:0007 p:0061 s:0047 e:000045 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:315
+c:0006 p:0067 s:0039 e:000038 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:210
+c:0005 p:0007 s:0032 e:000031 l:n b:---- BLOCK  /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:75
+c:0004 p:0007 s:0029 e:000028 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/phase_timer.rb:33
+c:0003 p:0085 s:0023 e:000022 l:y b:0001 METHOD /Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:74
+c:0002 p:0039 s:0010 e:000009 l:n b:---- BLOCK  /tmp/metanorma-ractor-e2e-moxml.rb:49 [FINISH]
+c:0001 p:---- s:0003 e:000002 l:y b:---- DUMMY  [FINISH]
+
+-- Ruby level backtrace information ----------------------------------------
+/tmp/metanorma-ractor-e2e-moxml.rb:49:in 'block in <main>'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:74:in 'compile'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/phase_timer.rb:33:in 'time'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:75:in 'block in compile'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:210:in 'generate_semantic_xml'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/compile/compile.rb:315:in 'process_input_adoc'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/processor/processor.rb:108:in 'input_to_isodoc'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/input/asciidoc.rb:55:in 'process'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/asciidoctor-2.0.26/lib/asciidoctor/convert.rb:120:in 'convert'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/asciidoctor-2.0.26/lib/asciidoctor/document.rb:956:in 'convert'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/utils.rb:17:in 'convert'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/generic/converter.rb:63:in 'document'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/base.rb:37:in 'document'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/base.rb:48:in 'document1'
+/Users/mulgogi/src/wt/metanorma-ractor-moxml/lib/metanorma/converter/utils.rb:89:in 'to_xml'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/node.rb:458:in 'to_xml'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:130:in 'serialize'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:179:in 'raw_serialize'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/document_parts.rb:169:in 'serialize_document'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/leptris-1.10.9.1-arm64-darwin/lib/leptris/xml/node_set.rb:162:in 'each'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/leptris-1.10.9.1-arm64-darwin/lib/leptris/xml/node_set.rb:162:in 'each'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/gems/leptris-1.10.9.1-arm64-darwin/lib/leptris/xml/node_set.rb:162:in 'block in each'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/document_parts.rb:186:in 'block in serialize_document'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:201:in 'raw_serialize'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:65:in 'safe_element_to_xml'
+/Users/mulgogi/.local/share/mise/installs/ruby/4.0.7/lib/ruby/gems/4.0.0/bundler/gems/moxml-a3153b867cf8/lib/moxml/adapter/leptris/serialize.rb:65:in 'fast_element_xml'
+
+-- Threading information ---------------------------------------------------
+Total ractor count: 2
+Ruby thread count for this ractor: 2
+
+-- Machine register context ------------------------------------------------
+  x0: 0x0000000135e5114e  x1: 0x0000000000000000  x2: 0x000000000000000b
+  x3: 0x0000000135e5114e  x4: 0x0000000000000008  x5: 0x0000000016e00000
+  x6: 0x0000000000000063  x7: 0x0000000000000000 x18: 0x0000000000000000
+ x19: 0x0000000000000013 x20: 0x00000002a0d85690 x21: 0x0000000135e5114e
+ x22: 0x00000001582b8008 x23: 0x0000000000000000 x24: 0x0000000000000006
+ x25: 0x0000000135e5114d x26: 0x0000000000000000 x27: 0x00006000028da220
+ x28: 0x000000000000003b  lr: 0x00000001211edca8  fp: 0x00000002a0d862f0
+  sp: 0x00000002a0d85590
+
+-- C level backtrace information -------------------------------------------
+[:timeout]
+files: ["document.adoc", "document.asciidoc.log.txt"]
